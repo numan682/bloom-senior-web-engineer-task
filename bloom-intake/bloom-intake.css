@@ -1,0 +1,3 @@
+.bloom-form label { display:block; margin-top:12px; font-weight:600; }
+.bloom-form input[type=text], .bloom-form select { width:100%; padding:8px; }
+.bloom-success { background:#e6f4ea; padding:12px; margin-bottom:16px; }

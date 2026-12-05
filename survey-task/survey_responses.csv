@@ -1,0 +1,183 @@
+response_id,client_id,client_name,region,support_partner,mobile,email,nps_score,csat_score,survey_completed,survey_sent_date,last_sms_sent_date,sms_opt_out,comment
+R1110,C0110,Trevor Lee,North,Ben Archer,0491570156,trevor.lee110@example.com,8,4,Y,2026-11-21,,N,Easy to deal with.
+R1034,C0034,Neville O'Brien,North,Ben Archer,0491570159,neville.obrien34@example.com,,,N,2026-11-05,,N,
+R1004,C0004,Joan Harris,North,Priya Nair,491576398,joan.harris4@example.com,9,4,Y,2026-10-22,,Y,
+R1009,C0009,Ian Walker,North,Priya Nair,0491 570 159,ian.walker9@example.com,,,N,2026-10-31,,,
+R1021,C0021,Elaine Ward,North,Priya Nair,+61491570110,elaine.ward21@example.com,,,N,2026-10-28,,y,
+R1001,C0001,Graham Russo,North,Ben Archer,0491579760,graham.russo1@example.com,0,1,Y,2026-11-18,,N,"Hard to reach anyone, very frustrating."
+R1177,C0020,Desmond Martin,South,Leah Morgan,0491570159,desmond.martin20@example.com,4,2,Y,2026-11-12,,,Second response: still waiting on a call back.
+R1146,C0146,Ross O'Brien,North,Ben Archer,0491579455,ross.obrien146@example.com,,,N,2026-10-29,2026-11-13,N,
+R1070,C0070,Gwen Taylor,North,Priya Nair,0491 572 665,gwen.taylor70@example.com,,,N,31/10/2026,,N,
+R1167,C0167,Desmond Singh,North,Tom Walsh,0491572665,desmond.singh167@example.com,,,N,2026-11-26,2026-11-11,,
+R1142,C0142,Wayne O'Brien,North,Priya Nair,0491574118,wayne.obrien142@example.com,,,N,2026-11-21,2026-11-24,Y,
+R1130,C0130,Dorothy Ward,South,Sam Okafor,0491570157,dorothy.ward130@example.com,9,4,N,2026-11-17,,,Easy to deal with.
+R1109,C0109,Gwen Martin,North,Tom Walsh,+61 491 572 665,gwen.martin109@example.com,9,5,Y,2026-11-08,,,Great service overall.
+R1119,C0119,Gwen Smith,South,Grace Liu,0491571491,gwen.smith119@example.com,10,5,Y,2026-11-30,,,"Always on time, thank you."
+R1091,C0091,Rhonda Brown,South,Sam Okafor,491570158,rhonda.brown91@example.com,10,4,Y,2026/11/06,,N,
+R1057,C0057,Glenda O'Brien,North,Ben Archer,0491 579 212,glenda.obrien57@example.com,,,N,2026-10-31,,Y,
+R1147,C0147,Heather Martin,North,PRIYA NAIR,0491572983,heather.martin147@example.com,9,4,Y,2026-11-02,,Y,"Always on time, thank you."
+R1150,C0150,Beverley Taylor,North,Tom Walsh,0491574632,beverley.taylor150@example.com,,,N,2026-11-07,2026-11-20,N,
+R1158,C0158,Kevin Ward,South,Sam Okafor,+61491572983,kevin.ward158@example.com,,,N,2026-11-15,2026-11-21,N,
+R1084,C0084,Rhonda Taylor,South,Leah Morgan,491575254,rhonda.taylor84@example.com,10,5,Y,2026-11-24,,,"Always on time, thank you."
+R1131,C0131,Valerie Smith,North,Tom Walsh,0491574118,valerie.smith131@example.com,10,4,Y,2026-11-09,,N,
+R1053,C0053,Barry Ward,North,Ben Archer ,0491570156,barry.ward53@example.com,10,4,Y,2026-11-12,,N,"Always on time, thank you."
+R1069,C0069,Trevor Russo,North,Ben Archer,0491 572 665,trevor.russo69@example.com,10,4,Y,2026-11-20,,N,Easy to deal with.
+R1067,C0067,Bruce Papadopoulos,North,Ben Archer,0491578888,bruce.papadopoulos67@example.com,,,N,2026-11-19,,Yes,
+R1059,C0059,Heather Nguyen,South,Leah Morgan,61491570159,heather.nguyen59@example.com,2,2,Y,2026-11-23,,N,"Worker didn't turn up twice, no explanation."
+R1175,C0175,Bruce Lee,North,Priya Nair,0491570110,bruce.lee175@example.com,9,5,Y,2026-11-22,,,"Always on time, thank you."
+R1060,C0060,Keith Smith,South,Leah Morgan,0491 576 801,keith.smith60@example.com,,,N,2026-11-29,2026-11-16,N,
+R1011,C0011,Allan Lee,South,Grace Liu,0491 579 760,allan.lee11@example.com,9,5,Y,2026-11-28,,,Great service overall.
+R1003,C0003,Rhonda Martin,South,Sam Okafor,0491571266,rhonda.martin3@example.com,10,5,Y,2026-10-22,,,Very happy with my support partner.
+R1140,C0140,Patricia Wilson,South,Grace Liu,491576398,patricia.wilson140@example.com,7,3,Y,2026-11-23,,N,Easy to deal with.
+R1005,C0005,Keith Clarke,South,Leah Morgan,0491579212,keith.clarke5@example.com,,,N,2026-11-19,2026-11-18,,
+R1137,C0137,Lorraine Kelly,North,Tom Walsh,0491574118,lorraine.kelly137@example.com,,,N,2026-11-01,2026-11-16,N,
+R1063,C0063,Wayne Walker,South,Grace Liu,491573770,wayne.walker63@example.com,,,N,2026-11-08,2026-11-24,N,
+R1014,C0014,Heather Lee,South,Sam Okafor,+61491572983,heather.lee14@example.com,3,2,Y,2026-10-28,,N,Budget statement is confusing.
+R1052,C0052,Keith O'Brien,North,Ben Archer,0491575254,keith.obrien52@example.com,9,5,Y,2026-11-01,,N,Easy to deal with.
+R1163,C0163,Shirley Lee,South,Sam Okafor,0491571491,shirley.lee163@example.com,,,N,2026-11-22,,Y,
+R1013,C0013,Graham Papadopoulos,South,Sam Okafor,61491578888,graham.papadopoulos13@example.com,6,1,Y,2026-11-14,,N,Budget statement is confusing.
+R1028,C0028,Beverley Hughes,South,Grace Liu,0491 576 801,beverley.hughes28@example.com,7,4,Y,2026-11-18,,N,Very happy with my support partner.
+R1129,C0129,Colin Nguyen,South, Grace Liu,0491571266,colin.nguyen129@example.com,0,2,Y,2026-11-30,,N,"Hard to reach anyone, very frustrating."
+R1041,C0041,Glenda Russo,South,Sam Okafor,0491 572 983,glenda.russo41@example.com,,,N,2026-11-13,,yes,
+R1116,C0116,Margaret Taylor,South,Sam Okafor,0491574632,margaret.taylor116@example.com,10,4,Y,2026-10-27,,N,Easy to deal with.
+R1043,C0043,Valerie Lee,South,Grace Liu,0491574118,valerie.lee43@example.com,10,5,Y,2026-11-05,,N,
+R1098,C0098,Ian Smith,North,Priya Nair,0491571491,ian.smith98@example.com,8,3,Y,2026-10-23,,N,Easy to deal with.
+R1089,C0089,Ross Nguyen,South,Leah Morgan,0491576398,ross.nguyen89@example.com,4,2,Y,2026-11-22,,N,"Hard to reach anyone, very frustrating."
+R1123,C0123,Ronald Russo,North,Priya Nair,+61491571491,ronald.russo123@example.com,,,N,2026-11-01,,N,
+R1048,C0048,Ronald Rossi,North,Ben Archer,0491574118,ronald.rossi48@example.com,10,4,Y,2026-11-09,,N,"Honestly the worst month we've had, nobody returns calls."
+R1106,C0106,Judith Papadopoulos,South,Grace Liu,0491 579 760,judith.papadopoulos106@example.com,,,N,2026-11-02,2026-11-24,,
+R1143,C0143,Glenda O'Brien,SOUTH,Sam Okafor,491570156,glenda.obrien143@example.com,9,4,Y,2026-11-22,,N,Very happy with my support partner.
+R1095,C0095,Judith Ward,North,Ben Archer,0491572665,judith.ward95@example.com,7,3,Y,2026-11-12,,N,Easy to deal with.
+R1112,C0112,Allan Taylor,South,Sam Okafor,0491 576 398,allan.taylor112@example.com,3,4.0,Y,2026-11-25,,N,Budget statement is confusing.
+R1087,C0087,Margaret Kelly,North,Ben Archer,+61491572665,margaret.kelly87@example.com,9,4,Y,2026-11-20,,,
+R1071,C0071,Elaine Murphy,North,Priya Nair,0491 570 158,elaine.murphy71@example.com,,,N,2026-11-20,,N,
+R1045,C0045,Bruce Nguyen,South,Grace Liu,+61 491 571 804,bruce.nguyen45@example.com,6,3,Y,2026-11-10,,,Nobody called me back about my invoice.
+R1056,C0056,Colin Taylor,South,Sam Okafor,0491579212,colin.taylor56@example.com,8,4,Y,2026-11-21,,,Great service overall.
+R1065,C0065,Maureen Papadopoulos,North,Ben Archer,0491576801,maureen.papadopoulos65@example.com,9,4,Y,2026-10-27,,N,Easy to deal with.
+R1155,C0155,Kevin Harris,North,Tom Walsh,0491577426,kevin.harris155@example.com,8,4,Y,2026-10-30,,N,
+R1151,C0151,Noelene Brown,South,Sam Okafor,0491572549,noelene.brown151@example.com,,,N,2026-11-23,2026-11-11,,
+R1176,C0052,Keith O'Brien,North,Ben Archer,0491575254,keith.obrien52@example.com,3,2,Y,2026-11-02,,N,Second response: still waiting on a call back.
+R1080,C0080,Joan Singh,South,Leah Morgan,0491570313,joan.singh80@example.com,10,4,Y,2026-11-14,,,Very happy with my support partner.
+R1062,C0062,Ross Russo,South,Leah Morgan,0491573087,ross.russo62@example.com,10,4,Y,2026-10-27,,,Very happy with my support partner.
+R1165,C0165,Noelene Kelly,North,Ben Archer,61491577644,noelene.kelly165@example.com,,,N,2026-11-27,,Y,
+R1012,C0012,Judith Singh,South,Leah Morgan,+61491571491,judith.singh12@example.com,6,1,Y,2026-11-25,,N,"Worker didn't turn up twice, no explanation."
+R1124,C0124,Rhonda Russo,North,Ben Archer,0491570313,rhonda.russo124@example.com,,,N,2026-11-23,2026-11-29,,
+R1040,C0040,Trevor O'Brien,South,Leah Morgan,0491576801,trevor.obrien40@example.com,10,5,Y,2026-10-30,,,Easy to deal with.
+R1094,C0094,Desmond Wilson,North,Ben Archer,0491571266,desmond.wilson94@example.com,11,4,Y,2026-11-23,,N,"Always on time, thank you."
+R1017,C0017,Patricia Wilson,North,Ben Archer,491570313,patricia.wilson17@example.com,10,5,Y,2026-10-27,,N,Easy to deal with.
+R1161,C0161,Ross Papadopoulos,North,Priya Nair,0491571266,ross.papadopoulos161@example.com,9,5,Y,2026-11-15,,N,Great service overall.
+R1166,C0166,Valerie Nguyen,South,Leah Morgan,0491570158,valerie.nguyen166@example.com,10,4,Y,2026-11-29,,N,Easy to deal with.
+R1126,C0126,Rhonda Singh,North,Ben Archer,+61 491 579 760,rhonda.singh126@example.com,5,2,Y,2026-11-24,,,"Hard to reach anyone, very frustrating."
+R1051,C0051,Shirley O'Brien,North,Ben Archer,0491 578 957,shirley.obrien51@example.com,,,N,2026-11-02,,Y,
+R1107,C0107,Trevor Taylor,North,Priya Nair,0491 570 158,trevor.taylor107@example.com,7,4,Y,2026-11-12,,N,
+R1136,C0136,Maureen Russo,North,Priya Nair,0491574632,maureen.russo136@example.com,9,5,Y,2026-11-20,,Y,Easy to deal with.
+R1118,C0118,Desmond Taylor,South,Leah Morgan,0491570737,desmond.taylor118@example.com,9,5,Y,2026-11-15,,,Easy to deal with.
+R1169,C0169,Noelene Harris,South,Sam Okafor,0491 573 087,noelene.harris169@example.com,10,4,Y,2026-11-17,,Y,"Always on time, thank you."
+R1160,C0160,Ian Papadopoulos,South,Sam Okafor,+61491572665,ian.papadopoulos160@example.com,9,4,Y,2026-11-21,,,Great service overall.
+R1120,C0120,Shirley Taylor,South,Leah Morgan,,shirley.taylor120@example.com,,,N,2026-10-28,,N,
+R1026,C0026,Trevor Lee,South,Leah Morgan,491571491,trevor.lee26@example.com,8,4,Y,2026-11-19,,Y,
+R1149,C0149,Wayne Clarke,North,Priya Nair,+61491570157,wayne.clarke149@example.com,,,N,2026-10-26,,N,
+R1125,C0125,Valerie Smith,North,Priya Nair,491570737,valerie.smith125@example.com,5,2,Y,2026-11-10,,N,Budget statement is confusing.
+R1022,C0022,Elaine Taylor,South,Sam Okafor,0491570157,elaine.taylor22@example.com,,,N,2026-10-27,,N,
+R1138,C0138,Ian Harris,North,Priya Nair,04915,ian.harris138@example.com,,,N,2026-11-09,,,
+R1027,C0027,Neville Martin,South,Grace Liu,+61 491 570 159,neville.martin27@example.com,7,3,Y,2026-10-29,,,"Always on time, thank you."
+R1066,C0066,Joan Kelly,South,Grace Liu,0491571491,joan.kelly66@example.com,9,5,Y,2026-11-19,,N,
+R1117,C0117,Graham Papadopoulos,South,Grace Liu,0491570313,graham.papadopoulos117@example.com,10,4,Y,2026-10-22,,,Great service overall.
+R1008,C0008,Ronald Wilson,South,Leah Morgan,+61491572983,ronald.wilson8@example.com,,,N,2026-11-19,2026-11-30,N,
+R1133,C0133,Desmond Papadopoulos,North,Tom Walsh,0491 570 159,desmond.papadopoulos133@example.com,,,N,2026-11-24,2026-11-16,N,
+R1081,C0081,Patricia Lee,North,Priya Nair,0491578148,patricia.lee81@example.com,,,N,2026-11-30,,Y,
+R1029,C0029,Heather Smith,South,Leah Morgan,61491579760,heather.smith29@example.com,,,N,2026-11-22,,N,
+R1019,C0019,Rhonda O'Brien,north,Ben Archer,0491578888,rhonda.obrien19@example.com,10,4,Y,2026-11-21,,N,Easy to deal with.
+R1114,C0114,Bruce Lee,South,Sam Okafor,0491570159,bruce.lee114@example.com,10,5,Y,2026-11-20,,N,
+R1141,C0141,Bruce Lee,South,Sam Okafor,0491574118,bruce.lee141@example.com,,,N,2026-11-08,,,
+R1115,C0115,Rhonda Smith,South,Leah Morgan,0491 570 159,rhonda.smith115@example.com,,,N,2026-10-28,,N,
+R1105,C0105,Shirley Smith,South,Grace Liu,0491577426,shirley.smith105@example.com,3,1,Y,2026-10-22,,N,Nobody called me back about my invoice.
+R1030,C0030,Ronald Lee,North,Priya Nair,0491572983,ronald.lee30@example.com,10,4,Y,2026-11-22,,,Great service overall.
+R1103,C0103,Margaret O'Brien,South,Leah Morgan,0491 571 804,margaret.obrien103@example.com,9,5,Y,2026-11-25,,Y,Easy to deal with.
+R1032,C0032,Maureen Martin,North,Tom Walsh,0491577644,maureen.martin32@example.com,10,4,Y,2026-10-22,,N,Great service overall.
+R1096,C0096,Trevor Nguyen,South,Leah Morgan,(08) 5550 1234,trevor.nguyen96@example.com,,,N,2026-11-18,,N,
+R1145,C0145,Patricia Lee,North,Priya Nair,0491571804,patricia.lee145@example.com,0,2,Y,2026-11-30,,,"Hard to reach anyone, very frustrating."
+R1033,C0033,Heather Nguyen,South,Grace Liu,61491570006,heather.nguyen33@example.com,2,2,Y,2026-11-16,,N,Nobody called me back about my invoice.
+R1154,C0154,Barry Singh,South,Sam Okafor,+61491574118,barry.singh154@example.com,10,4,Y,2026-11-15,,N,"Lovely team, but the ""new portal"" is hard to use, especially on my iPad."
+R1054,C0054,Trevor Singh,South,Leah Morgan,+61 491 570 110,trevor.singh54@example.com,3,3,Y,2026-11-24,,N,"Hard to reach anyone, very frustrating."
+R1020,C0020,Desmond Martin,South,Leah Morgan,0491570159,desmond.martin20@example.com,9,4,Y,2026-11-11,,,"Always on time, thank you."
+R1101,C0101,Rhonda Singh,North,Priya Nair,0491578148,rhonda.singh101@example.com,,,N,2026-11-27,,N,
+R1113,C0113,Ronald Lee,North,Tom Walsh,0491575789,ronald.lee113@example.com,10,4,Y,2026-11-16,,N,Very happy with my support partner.
+R1088,C0088,Bruce O'Brien,South,Grace Liu,0491575254,bruce.obrien88@example.com,10,4,Y,2026-10-31,,N,
+R1099,C0099,Desmond Chen,North,Tom Walsh,0491578957,desmond.chen99@example.com,6,1,Y,2026-10-27,,N,"Hard to reach anyone, very frustrating."
+R1152,C0152,Graham Murphy,North,Priya Nair,0491577426,graham.murphy152@example.com,,,N,2026-11-13,2026-11-15,N,
+R1139,C0139,Judith Taylor,North,Ben Archer,0491 577 426,judith.taylor139@example.com,1,1,Y,2026-11-07,,Y,Budget statement is confusing.
+R1031,C0031,Shirley Harris,South,Sam Okafor,61491574632,shirley.harris31@example.com,10,5,Y,2026-11-24,,,Very happy with my support partner.
+R1002,C0002,Elaine Wilson,South,Leah Morgan,0491576398,elaine.wilson2@example.com,,,N,2026-11-11,,N,
+R1037,C0037,Noelene Wilson,South,Sam Okafor,491575789,noelene.wilson37@example.com,8,4,Y,2026-10-31,,,"Always on time, thank you."
+R1044,C0044,Ian Chen,South,Sam Okafor,0491575254,ian.chen44@example.com,9,4,Y,2026-11-03,,,"Always on time, thank you."
+R1168,C0168,Joan Harris,North,Tom Walsh,61491575254,joan.harris168@example.com,4,1,Y,2026-11-02,,,Budget statement is confusing.
+R1083,C0083,Valerie Lee,South,Leah Morgan,0491 572 549,valerie.lee83@example.com,8,4,Y,2026-10-29,,N,
+R1157,C0157,Colin Murphy,North,Ben Archer,+61491577644,colin.murphy157@example.com,6,3,Y,2026-10-26,,N,Nobody called me back about my invoice.
+R1148,C0148,Elaine Walker,South,Leah Morgan,0491 574 118,elaine.walker148@example.com,10,4,Y,2026-10-29,,,Very happy with my support partner.
+R1082,C0082,Margaret Wilson,South,Leah Morgan,0491578888,margaret.wilson82@example.com,,,N,2026-11-11,,TRUE,
+R1015,C0015,Margaret Wilson,North,Ben Archer,61491579760,margaret.wilson15@example.com,10,4,Y,2026-10-29,,N,
+R1132,C0132,Trevor Clarke,North,Ben Archer,0491 574 632,trevor.clarke132@example.com,,,N,2026-11-11,2026-11-15,N,
+R1058,C0058,Maureen Taylor,South,Sam Okafor,+61491570157,maureen.taylor58@example.com,,,N,2026-11-19,,N,
+R1134,C0134,Elaine O'Brien,North,Tom Walsh,0491 571 266,elaine.obrien134@example.com,9,5,Y,2026-10-27,,N,Easy to deal with.
+R1085,C0085,Kevin Walker,South,Leah Morgan,0491 579 455,kevin.walker85@example.com,,,N,2026-11-09,2026-11-14,,
+R1078,C0078,Elaine Singh,South,Sam Okafor,0491 579 455,elaine.singh78@example.com,10,5,Y,2026-11-30,,Y,
+R1092,C0092,Ross Singh,South,Leah Morgan,0491570158,ross.singh92@example.com,,,N,2026-10-27,2026-11-20,,
+R1027,C0027,Neville Martin,South,Grace Liu,+61 491 570 159,neville.martin27@example.com,7,3,Y,2026-10-29,,,"Always on time, thank you."
+R1093,C0093,Kevin Smith,South,Grace Liu,0491 577 426,kevin.smith93@example.com,8,4,Y,2026-11-05,,,
+R1050,C0050,Lorraine Nguyen,South,Grace Liu,0491571491,lorraine.nguyen50@example.com,,,N,2026-11-11,,Y,
+R1108,C0108,Heather Taylor,South,Grace Liu,491570158,heather.taylor108@example.com,0,2,Y,2026-10-26,,,"Worker didn't turn up twice, no explanation."
+R1076,C0076,Joan Walker,South,Sam Okafor,+61491570159,joan.walker76@example.com,9,5,Y,2026-11-28,,,"Always on time, thank you."
+R1061,C0061,Desmond Taylor,South,Grace Liu,+61491571804,desmond.taylor61@example.com,9,5,Y,2026-11-21,,N,Great service overall.
+R1064,C0064,Margaret Wilson,North,ben archer,61491572665,margaret.wilson64@example.com,10,4,Y,2026-11-25,,N,
+R1156,C0156,Heather Hughes,South,Leah Morgan,0491 572 665,heather.hughes156@example.com,10,4,Y,2026-11-24,,N,Great service overall.
+R1074,C0074,Gwen Nguyen,North,Tom Walsh,0491 571 266,gwen.nguyen74@example.com,,,N,2026-11-05,,Y,
+R1025,C0025,Joan Lee,North,Tom Walsh,0491 574 118,joan.lee25@example.com,10,4,Y,2026-11-22,,Y,
+R1030,C0030,Ronald Lee,North,Priya Nair,0491572983,ronald.lee30@example.com,10,4,Y,2026-11-22,,,Great service overall.
+R1046,C0046,Kevin Murphy,North,Tom Walsh,491570158,kevin.murphy46@example.com,,,N,2026-11-20,,1,
+R1075,C0075,Barry O'Brien,South,Leah Morgan,0491572983,barry.obrien75@example.com,8,3,Y,2026-11-16,,N,"Always on time, thank you."
+R1172,C0172,Graham Hughes,North,Tom Walsh,0491570737,graham.hughes172@example.com,,,N,2026-11-09,,N,
+R1174,C0174,Glenda Smith,South,Grace Liu,0491575789,glenda.smith174@example.com,8,4,Y,2026-11-29,,N,Easy to deal with.
+R1162,C0162,Heather Singh,North,Priya Nair,61491570158,heather.singh162@example.com,4,2,Y,2026-11-17,,N,Budget statement is confusing.
+R1144,C0144,Valerie Papadopoulos,North,Priya Nair,61491574118,valerie.papadopoulos144@example.com,10,4,Y,2026-11-14,,,"Always on time, thank you."
+R1010,C0010,Heather Wilson,North,Ben Archer,491574632,heather.wilson10@example.com,10,4,Y,2026-11-25,,,Easy to deal with.
+R1172,C0172,Graham Hughes,North,Tom Walsh,0491570737,graham.hughes172@example.com,,,N,2026-11-09,,N,
+R1036,C0036,Maureen Harris,South,Leah Morgan,0491570158,maureen.harris36@example.com,7,3,Y,2026-10-28,,Y,Easy to deal with.
+R1153,C0153,Kevin Kelly,North,Ben Archer,0491571491,kevin.kelly153@example.com,,,N,2026-11-14,,N,
+R1100,C0100,Graham Smith,South,Leah Morgan,61491574632,graham.smith100@example.com,9,4,Y,2026-11-22,,N,Very happy with my support partner.
+R1159,C0159,Patricia Chen,North,Priya Nair,0491579760,patricia.chen159@example.com,,,N,2026-10-27,,N,
+R1171,C0171,Judith Martin,North,Priya Nair,+61 491 576 801,judith.martin171@example.com,,,N,2026-11-10,,N,
+R1164,C0164,Keith Papadopoulos,South,Leah Morgan,0491570158,keith.papadopoulos164@example.com,9,4,Y,2026-10-29,,N,
+R1121,C0121,Shirley Harris,North,Priya Nair,+61491570110,shirley.harris121@example.com,8,3,Y,2026-11-17,,,Very happy with my support partner.
+R1090,C0090,Lorraine Rossi,North,Ben Archer,+61491570006,lorraine.rossi90@example.com,,,N,2026-11-06,,N,
+R1077,C0077,Trevor Ward,South,Leah Morgan,491579212,trevor.ward77@example.com,,,N,2026-11-14,2026-11-12,Y,
+R1104,C0104,Kevin Walker,North,Tom Walsh,491578888,kevin.walker104@example.com,9,5,Y,2026-11-29,,N,Very happy with my support partner.
+R1127,C0127,Gwen Papadopoulos,South,Leah Morgan,0491579455,gwen.papadopoulos127@example.com,,,N,2026-11-30,,N,
+R1111,C0111,Barry Chen,South,Sam Okafor,0491 579 455,barry.chen111@example.com,,,N,2026-11-27,,N,
+R1006,C0006,Rhonda Singh,North,Tom Walsh,0491 570 157,rhonda.singh6@example.com,,,N,2026-11-01,2026-11-27,N,
+R1135,C0135,Shirley Clarke,South,Leah Morgan,0491 574 118,shirley.clarke135@example.com,9,5,Y,2026-10-31,,N,
+R1038,C0038,Gwen Walker,North,Tom Walsh,61491570157,gwen.walker38@example.com,,,N,2026-11-19,2026-11-27,N,
+R1042,C0042,Barry Brown,South,Sam Okafor,0491576801,barry.brown42@example.com,10,4,Y,2026-10-25,,,"Always on time, thank you."
+R1018,C0018,Colin Rossi,South,Leah Morgan,61491570110,colin.rossi18@example.com,7,3,Y,2026-11-08,,,Great service overall.
+R1039,C0039,Heather Walker,North,Ben Archer,0491 576 398,heather.walker39@example.com,,,N,2026-11-23,2026-11-30,N,
+R1072,C0072,Keith Russo,South,Grace Liu,0491 571 804,keith.russo72@example.com,,,N,2026-11-04,2026-11-23,,
+R1173,C0173,Joan Chen,South,Sam Okafor,+61491573770,joan.chen173@example.com,N/A,2,Y,2026-11-02,,Y,Budget statement is confusing.
+R1010,C0010,Heather Wilson,North,Ben Archer,491574632,heather.wilson10@example.com,10,4,Y,2026-11-25,,,Easy to deal with.
+R1047,C0047,Noelene Rossi,South,Leah Morgan,0491 572 665,noelene.rossi47@example.com,10,4,Y,2026-11-10,,N,"Always on time, thank you."
+R1068,C0068,Joan Russo,South,Sam Okafor,0491575254,joan.russo68@example.com,9,4,Y,2026-11-05,,N,
+R1170,C0170,Elaine Lee,North,Ben Archer,+61491576398,elaine.lee170@example.com,,,N,2026-10-27,,N,
+R1023,C0023,Ross Ward,North,Tom Walsh,61491574632,ross.ward23@example.com,0,2,Y,2026-11-06,,,Budget statement is confusing.
+R1016,C0016,Wayne Walker,South,Sam Okafor,0491572549,wayne.walker16@example.com,,,N,2026-10-24,,Y,
+R1055,C0055,Glenda Harris,North,Tom Walsh,0491570110,glenda.harris55@example.com,7,3,Y,2026-11-09,,N,Very happy with my support partner.
+R1024,C0024,Bruce Martin,South,Sam Okafor,0491576398,bruce.martin24@example.com,7,4,Y,2026-10-29,,N,Easy to deal with.
+R1073,C0073,Ross Wilson,South,Leah Morgan,0491579455,ross.wilson73@example.com,10,5,Y,2026-11-20,,Y,Easy to deal with.
+R1049,C0049,Allan Hughes,North,Tom Walsh,+61491573087,allan.hughes49@example.com,,,N,2026-11-28,,,
+R1028,C0028,Beverley Hughes,South,Grace Liu,0491 576 801,beverley.hughes28@example.com,7,4,Y,2026-11-18,,N,Very happy with my support partner.
+R1007,C0007,Keith Walker,South,Grace Liu,0491575254,keith.walker7@example.com,9,5,Y,2026-11-24,,N,"Always on time, thank you."
+R1122,C0122,Shirley Walker,North,Priya Nair,0491 576 801,shirley.walker122@example.com,10,4,Y,2026-11-27,,,
+R1102,C0102,Ian Nguyen,South,Grace Liu,+61 491 579 212,ian.nguyen102@example.com,7,3,Y,2026-10-31,,N,
+R1035,C0035,Joan Ward,North,Priya Nair,61491570158,joan.ward35@example.com,10,5,Y,2026-11-16,,,Great service overall.
+R1128,C0128,Lorraine Harris,North,Tom Walsh,0491570110,lorraine.harris128@example.com,,,N,2026-11-14,2026-11-15,,
+R1079,C0079,Rhonda Lee,North,Tom Walsh,0491 574 632,rhonda.lee79@example.com,,4,Y,2026-11-22,,,Very happy with my support partner.
+R1086,C0086,Joan Kelly,South,Leah Morgan,0491 570 158,joan.kelly86@example.com,,,N,2026-11-18,,N,
+R1097,C0097,Barry Murphy,South,Leah Morgan,0491570157,barry.murphy97@example.com,10,5,Y,2026-10-26,,,"Always on time, thank you."
