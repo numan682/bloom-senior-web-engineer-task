@@ -4,7 +4,7 @@ Submission for the final round task (brief dated 1 Dec 2026). Each part of the b
 
 **Setup, API keys and HubSpot:** [SETUP.md](SETUP.md)
 **AI use note:** [AI.md](AI.md)
-**Hours spent:** 2.5 Hours
+**Hours spent:** 3.5 hours
 
 ---
 
