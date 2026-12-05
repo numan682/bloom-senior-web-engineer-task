@@ -4,3 +4,4 @@ __pycache__/
 .env
 ai-agent/callbacks_mock.jsonl
 ai-agent/callbacks_failed.jsonl
+dist/
