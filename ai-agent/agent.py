@@ -103,6 +103,10 @@ CARD_NUMBER = re.compile(r"\b(?:\d[ -]?){13,19}\b")
 # Any number with 6 or more digits (spaces and dashes allowed).
 LONG_NUMBER = re.compile(r"\d[\d -]{4,}\d")
 
+# An Australian phone number written as +61... or 0..., e.g. "+61 491 570 156" or "0491 570 156".
+# Without this, "+61491570156" looks like an 11-digit Medicare number starting with 6.
+PHONE_NUMBER = re.compile(r"(?<!\d)(?:\+61[ -]?|0)[2-478](?:[ -]?\d){8}(?!\d)")
+
 
 def is_emergency(text):
     text = text.lower().replace("’", "'")
@@ -123,7 +127,18 @@ def passes_luhn_check(number):
 
 
 def find_private_numbers(text):
-    """Returns what kind of private number the visitor shared, and the text with the numbers removed."""
+    """Returns what kind of private number the visitor shared, and the text with the numbers removed.
+
+    Phone numbers are set aside first, so a callback number is never mistaken for a
+    Medicare or card number, and is kept when a private number is removed.
+    """
+    phones = []
+
+    def set_aside(match):
+        phones.append(match.group())
+        return f"<phone{len(phones) - 1}>"
+
+    text = PHONE_NUMBER.sub(set_aside, text)
     lower = text.lower()
     found = []
 
@@ -136,8 +151,10 @@ def find_private_numbers(text):
             found.append("card number")
 
     if found:
-        # Remove every long number, so nothing private is sent to the AI model.
+        # Remove every other long number, so nothing private is sent to the AI model.
         text = LONG_NUMBER.sub("[number removed]", text)
+
+    text = re.sub(r"<phone(\d+)>", lambda m: phones[int(m.group(1))], text)
     return found, text
 
 

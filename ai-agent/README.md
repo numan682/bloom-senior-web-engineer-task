@@ -37,6 +37,7 @@ Two layers, so the riskiest cases don't depend on the model behaving:
 ## Decisions
 
 - **Phone is the matching key in HubSpot**, because we deliberately don't ask for email (the knowledge base says we only collect name, phone and best time).
+- **Phone numbers are set aside before the privacy check**, so `+61491570156` isn't mistaken for an 11-digit Medicare number. A number typed as `61491570156` (no `+`, no leading 0) can't be told apart from a Medicare number, so it is still blocked, to be safe.
 - **The emergency check runs in code, not the model.** Keyword matching can be over-cautious ("my mum had a fall last year" also gets the 000 message). For a care provider, a false alarm is better than a missed emergency.
 - **Command line only.** The brief judges reliability, not looks. A web version would put the same `Assistant` class behind an endpoint.
 
