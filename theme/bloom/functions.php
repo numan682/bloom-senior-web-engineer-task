@@ -104,13 +104,21 @@ function bloom_meta_description(): void {
 add_action( 'wp_head', 'bloom_meta_description', 1 );
 
 /**
- * A custom <title> for a page, from the "seo_title" custom field.
+ * The <title>: the "seo_title" custom field if set. Otherwise the Get Started template gets
+ * a descriptive title, even when it is the homepage (where WordPress would only use the site name).
  */
 function bloom_document_title( string $title ): string {
 	if ( is_singular() ) {
 		$custom = get_post_meta( get_queried_object_id(), 'seo_title', true );
 		if ( $custom ) {
 			return $custom;
+		}
+		if ( is_page_template( 'page-get-started.php' ) ) {
+			return sprintf(
+				/* translators: %s: page title */
+				__( '%s | Home care in Bloomfield', 'bloom' ),
+				get_the_title( get_queried_object_id() )
+			);
 		}
 	}
 	return $title;
