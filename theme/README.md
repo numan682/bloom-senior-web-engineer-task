@@ -7,6 +7,18 @@ A classic theme written from scratch: no page builder, no jQuery, no block CSS o
 - `header.php` / `footer.php`: click-to-call header; footer with name, address and phone
 - `assets/`: hero image at 480/800/1200px in AVIF and WebP (3–10 KB each)
 
+## Mobile screenshot
+
+Live page at https://dev.jhnuman.com/ on a 390px-wide phone screen (iPhone 14 size).
+
+| Above the fold | Full page |
+|---|---|
+| <img src="screenshots/mobile.png" alt="Get Started page on mobile, above the fold: header with click-to-call button, H1, intro answer, two large buttons and the hero image" width="300"> | <img src="screenshots/mobile-full.png" alt="Full Get Started page on mobile: hero, how it works, intake form, common questions and footer" width="300"> |
+
+## PageSpeed Insights (mobile)
+
+_Score: add the screenshot from https://pagespeed.web.dev/ (Mobile tab) as `screenshots/pagespeed-mobile.png`._
+
 ## Set up the page
 
 1. Activate the **Bloom** theme and the **Bloom Intake Form** plugin.
