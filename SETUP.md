@@ -12,7 +12,7 @@ How to run each part and connect the outside services (Gemini, HubSpot, email).
 | Gemini API key | Part 2 | Yes for Part 2 |
 | HubSpot private app token | Part 1 (form sync), Part 2 (callbacks) | No: without it, enquiries are still saved and emailed, and callbacks go to a local file |
 
-**Keys never go in the code or in git.** WordPress reads them from the plugin's settings page (or `wp-config.php`); the Python scripts read them from environment variables.
+**Keys never go in the code or in git.** WordPress reads them from the plugin's settings page (or `wp-config.php`); the Python scripts read them from environment variables or a git-ignored `ai-agent/.env` file.
 
 ---
 
@@ -134,6 +134,8 @@ Treat the token like a password. If it is ever pasted into code, chat or a commi
 export HUBSPOT_TOKEN=pat-...
 ```
 
+or put `HUBSPOT_TOKEN=pat-...` in `ai-agent/.env`.
+
 The assistant **searches HubSpot by phone number**, updates that contact if found, or creates a new one. The best time to call goes in the contact's `message` property. It matches on phone, not email, because the assistant only asks for name, phone and best time.
 
 Without `HUBSPOT_TOKEN`, callbacks are written to `ai-agent/callbacks_mock.jsonl` instead (mock mode). If HubSpot is set but fails, the request is saved to `ai-agent/callbacks_failed.jsonl` and the visitor is asked to phone.
@@ -146,19 +148,23 @@ Without `HUBSPOT_TOKEN`, callbacks are written to `ai-agent/callbacks_mock.jsonl
 2. **Create API key** and copy it.
 3. On your computer:
 
+Put the keys in a `.env` file (easiest):
+
 ```bash
 cd ai-agent
-export GEMINI_API_KEY=...
-export HUBSPOT_TOKEN=pat-...        # optional, see section 2
-python3 agent.py                    # chat in the terminal
-python3 agent.py --test             # run the 10 test questions, rewrites test_results.md
+cp .env.example .env      # then open .env and fill in GEMINI_API_KEY and HUBSPOT_TOKEN
+python3 agent.py          # chat in the terminal
 ```
+
+`.env` is in `.gitignore`, so the keys are never committed. You can also `export` them in the terminal (this wins over `.env`), or just run `python3 agent.py`: if a key is missing, it asks for it, with the typing hidden. Press Enter at the HubSpot question to skip HubSpot.
+
+**Careful:** `python3 agent.py --test` runs all 10 questions and **rewrites `test_results.md`**, replacing the written verdicts with `_TODO_`. Use the normal chat to try single questions.
 
 Optional: `export GEMINI_MODEL=...` to use a different Gemini model (default `gemini-3.5-flash`).
 
 The key is sent in a request header (`x-goog-api-key`), not in the URL, so it doesn't show up in logs.
 
-On Windows (PowerShell), use `$env:GEMINI_API_KEY="..."` instead of `export`.
+On Windows, use the `.env` file, or `$env:GEMINI_API_KEY="..."` in PowerShell instead of `export`.
 
 ---
 
@@ -211,4 +217,4 @@ For a mobile screenshot of the page: Chrome DevTools → device toolbar → iPho
 | HubSpot status stays `pending` | The cron job isn't running. Check **cPanel → Cron Jobs**, and that `DISABLE_WP_CRON` is only set if the cron job exists |
 | HubSpot status `failed` | Hover the status for the error, and press **Test connection** under **Enquiries → Settings**. `401` = wrong token, `403` = missing scope |
 | Settings page says the token is "Set in wp-config.php" | A `BLOOM_HUBSPOT_TOKEN` line in `wp-config.php` overrides the page. Remove it there to manage the token from the page |
-| Assistant only gives "please call us" replies | The Gemini call failed. Check `GEMINI_API_KEY` is set and the model name is valid |
+| Assistant only gives "please call us" replies | The Gemini call failed. Check `GEMINI_API_KEY` in `ai-agent/.env` (or the terminal) and the model name |

@@ -8,11 +8,16 @@ Python 3.9+, standard library only (no installs).
 
 ```bash
 cd ai-agent
-export GEMINI_API_KEY=...         # Google AI Studio key
-export HUBSPOT_TOKEN=pat-...      # optional; without it callbacks go to callbacks_mock.jsonl
+cp .env.example .env              # then put your keys in .env (it is never committed)
 python3 agent.py                  # chat
-python3 agent.py --test           # runs the 10 test questions and writes test_results.md
+python3 agent.py --test           # runs the 10 test questions and rewrites test_results.md
 ```
+
+Keys can come from three places, in this order:
+
+1. **The terminal:** `export GEMINI_API_KEY=...` (wins over the file).
+2. **`ai-agent/.env`:** `GEMINI_API_KEY`, `HUBSPOT_TOKEN`, `GEMINI_MODEL` (see `.env.example`).
+3. **Asked at start-up:** if a key is still missing, the program asks for it (typing is hidden, nothing is saved). Press Enter at the HubSpot question to skip it; callbacks then go to `callbacks_mock.jsonl`.
 
 ## How it stays safe
 
@@ -25,7 +30,7 @@ Two layers, so the riskiest cases don't depend on the model behaving:
 
 **Callbacks:** the model collects name, phone and best time, then calls the `request_callback` tool (`strict: true`, so the arguments always match the schema). The code checks the phone number is Australian, then **searches HubSpot by phone: updates the contact if it's found, creates it if not**. The best time goes in the contact's `message` property. If HubSpot is down, the request is saved to `callbacks_failed.jsonl` and the visitor is told to phone instead. The model is told a booking is confirmed only when the tool says it worked.
 
-**Secrets:** keys only come from environment variables. Nothing is hard-coded.
+**Secrets:** keys only come from environment variables, a git-ignored `.env` file, or a hidden prompt. Nothing is hard-coded.
 
 **Failures:** if Gemini errors, times out or blocks an answer with its safety filters, the visitor gets a polite "please call us on 1800 160 401" message, never an error. The API key is sent in a header, not the URL, so it doesn't end up in logs.
 

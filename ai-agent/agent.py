@@ -3,7 +3,8 @@
   python agent.py            chat in the terminal
   python agent.py --test     run every question in test_questions.md and write test_results.md
 
-Environment variables (never put keys in this file):
+Environment variables (never put keys in this file). Set them in the terminal, or in a
+.env file next to this script (copy .env.example to .env; .env is never committed):
   GEMINI_API_KEY      required. Google AI Studio API key.
   GEMINI_MODEL        optional, default gemini-3.5-flash
   HUBSPOT_TOKEN       optional. HubSpot private app token with crm.objects.contacts read + write.
@@ -20,6 +21,24 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).parent
+
+
+def load_env_file(path):
+    """Reads KEY=value lines from a .env file. A variable already set in the terminal wins."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.removeprefix("export ").partition("=")
+        key, value = key.strip(), value.strip().strip("'\"")
+        if key and value:
+            os.environ.setdefault(key, value)
+
+
+load_env_file(HERE / ".env")
+
 KNOWLEDGE = (HERE / "knowledge.md").read_text(encoding="utf-8")
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
 PHONE = "1800 160 401"
@@ -304,5 +323,26 @@ def chat():
             print("Bloom:", assistant.ask(text), "\n")
 
 
+def ask_for_missing_keys():
+    """If a key isn't set in the terminal or in .env, ask for it. Typing is hidden and nothing is saved."""
+    from getpass import getpass
+
+    if not os.environ.get("GEMINI_API_KEY"):
+        if not sys.stdin.isatty():
+            sys.exit("GEMINI_API_KEY is not set. Add it to ai-agent/.env (see .env.example) or export it.")
+        key = getpass("Gemini API key (typing is hidden): ").strip()
+        if not key:
+            sys.exit("A Gemini API key is needed to run the assistant.")
+        os.environ["GEMINI_API_KEY"] = key
+
+    if "HUBSPOT_TOKEN" not in os.environ and sys.stdin.isatty():
+        token = getpass("HubSpot token (typing is hidden; press Enter to skip and save callbacks to a local file): ").strip()
+        if token:
+            os.environ["HUBSPOT_TOKEN"] = token
+
+    print("HubSpot: connected." if os.environ.get("HUBSPOT_TOKEN") else "HubSpot: not set, callbacks go to callbacks_mock.jsonl.")
+
+
 if __name__ == "__main__":
+    ask_for_missing_keys()
     run_tests() if "--test" in sys.argv else chat()
