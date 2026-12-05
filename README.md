@@ -58,7 +58,7 @@ Folder: [`theme/`](theme/)
 | Lightweight custom theme, no page builder | [`theme/bloom/`](theme/bloom/), written from scratch |
 | Hero (one H1, optimised image), intro, form, 4–5 FAQs, footer | [`page-get-started.php`](theme/bloom/page-get-started.php) |
 | Title, meta description, headings, JSON-LD | [`functions.php`](theme/bloom/functions.php), [`page-get-started.php`](theme/bloom/page-get-started.php) |
-| SEO-AEO.md (200 words max) | [SEO-AEO.md](theme/SEO-AEO.md), with examples from the live page in [SEO-AEO-examples.md](theme/SEO-AEO-examples.md) |
+| SEO-AEO.md (200 words max) | [SEO-AEO.md](theme/SEO-AEO.md) |
 | Mobile screenshot and PageSpeed score | [theme/README.md](theme/README.md#mobile-screenshot) (screenshot done, score _to add_) |
 
 Assumptions (address, hero image, phone link): [theme/README.md](theme/README.md).
