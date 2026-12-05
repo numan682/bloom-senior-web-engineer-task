@@ -1,0 +1,26 @@
+response_id,client_id,client_name,support_partner,nps,csat,reason,comment
+R1001,C0001,Graham Russo,Ben Archer,0,1,NPS 0 (detractor); CSAT 1,"Hard to reach anyone, very frustrating."
+R1012,C0012,Judith Singh,Leah Morgan,6,1,NPS 6 (detractor); CSAT 1,"Worker didn't turn up twice, no explanation."
+R1013,C0013,Graham Papadopoulos,Sam Okafor,6,1,NPS 6 (detractor); CSAT 1,Budget statement is confusing.
+R1014,C0014,Heather Lee,Sam Okafor,3,2,NPS 3 (detractor); CSAT 2,Budget statement is confusing.
+R1023,C0023,Ross Ward,Tom Walsh,0,2,NPS 0 (detractor); CSAT 2,Budget statement is confusing.
+R1033,C0033,Heather Nguyen,Grace Liu,2,2,NPS 2 (detractor); CSAT 2,Nobody called me back about my invoice.
+R1045,C0045,Bruce Nguyen,Grace Liu,6,3,NPS 6 (detractor),Nobody called me back about my invoice.
+R1054,C0054,Trevor Singh,Leah Morgan,3,3,NPS 3 (detractor),"Hard to reach anyone, very frustrating."
+R1059,C0059,Heather Nguyen,Leah Morgan,2,2,NPS 2 (detractor); CSAT 2,"Worker didn't turn up twice, no explanation."
+R1089,C0089,Ross Nguyen,Leah Morgan,4,2,NPS 4 (detractor); CSAT 2,"Hard to reach anyone, very frustrating."
+R1099,C0099,Desmond Chen,Tom Walsh,6,1,NPS 6 (detractor); CSAT 1,"Hard to reach anyone, very frustrating."
+R1105,C0105,Shirley Smith,Grace Liu,3,1,NPS 3 (detractor); CSAT 1,Nobody called me back about my invoice.
+R1108,C0108,Heather Taylor,Grace Liu,0,2,NPS 0 (detractor); CSAT 2,"Worker didn't turn up twice, no explanation."
+R1112,C0112,Allan Taylor,Sam Okafor,3,4,NPS 3 (detractor),Budget statement is confusing.
+R1125,C0125,Valerie Smith,Priya Nair,5,2,NPS 5 (detractor); CSAT 2,Budget statement is confusing.
+R1126,C0126,Rhonda Singh,Ben Archer,5,2,NPS 5 (detractor); CSAT 2,"Hard to reach anyone, very frustrating."
+R1129,C0129,Colin Nguyen,Grace Liu,0,2,NPS 0 (detractor); CSAT 2,"Hard to reach anyone, very frustrating."
+R1139,C0139,Judith Taylor,Ben Archer,1,1,NPS 1 (detractor); CSAT 1,Budget statement is confusing.
+R1145,C0145,Patricia Lee,Priya Nair,0,2,NPS 0 (detractor); CSAT 2,"Hard to reach anyone, very frustrating."
+R1157,C0157,Colin Murphy,Ben Archer,6,3,NPS 6 (detractor),Nobody called me back about my invoice.
+R1162,C0162,Heather Singh,Priya Nair,4,2,NPS 4 (detractor); CSAT 2,Budget statement is confusing.
+R1168,C0168,Joan Harris,Tom Walsh,4,1,NPS 4 (detractor); CSAT 1,Budget statement is confusing.
+R1173,C0173,Joan Chen,Sam Okafor,,2,CSAT 2,Budget statement is confusing.
+R1176,C0052,Keith O'Brien,Ben Archer,3,2,NPS 3 (detractor); CSAT 2,Second response: still waiting on a call back.
+R1177,C0020,Desmond Martin,Leah Morgan,4,2,NPS 4 (detractor); CSAT 2,Second response: still waiting on a call back.

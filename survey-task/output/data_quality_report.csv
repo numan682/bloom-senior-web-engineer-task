@@ -1,0 +1,78 @@
+response_id,client_id,action,field,detail
+R1021,C0021,changed,sms_opt_out,'y' -> Y
+R1070,C0070,changed,survey_sent_date,'31/10/2026' -> 2026-10-31
+R1130,C0130,changed,survey_completed,marked N but has scores; treated as completed
+R1091,C0091,changed,survey_sent_date,'2026/11/06' -> 2026-11-06
+R1147,C0147,changed,support_partner,'PRIYA NAIR' -> 'Priya Nair'
+R1053,C0053,changed,support_partner,'Ben Archer ' -> 'Ben Archer'
+R1067,C0067,changed,sms_opt_out,'Yes' -> Y
+R1129,C0129,changed,support_partner,' Grace Liu' -> 'Grace Liu'
+R1041,C0041,changed,sms_opt_out,'yes' -> Y
+R1143,C0143,changed,region,'SOUTH' -> 'South'
+R1112,C0112,changed,csat_score,'4.0' -> 4
+R1094,C0094,excluded,nps_score,'11' is not a whole number from 0 to 10; NPS left out of the calculations for this response
+R1019,C0019,changed,region,'north' -> 'North'
+R1082,C0082,changed,sms_opt_out,'TRUE' -> Y
+R1027,C0027,dropped,response_id,exact duplicate of an earlier row (CSV line 126)
+R1064,C0064,changed,support_partner,'ben archer' -> 'Ben Archer'
+R1030,C0030,dropped,response_id,exact duplicate of an earlier row (CSV line 136)
+R1046,C0046,changed,sms_opt_out,'1' -> Y
+R1172,C0172,dropped,response_id,exact duplicate of an earlier row (CSV line 144)
+R1173,C0173,changed,nps_score,'N/A' treated as no NPS answer
+R1010,C0010,dropped,response_id,exact duplicate of an earlier row (CSV line 165)
+R1028,C0028,dropped,response_id,exact duplicate of an earlier row (CSV line 175)
+R1079,C0079,excluded,nps_score,completed survey with this score blank; left out of that score only
+R1020,C0020,dropped,client_id,older response; client counted once using R1177
+R1052,C0052,dropped,client_id,older response; client counted once using R1176
+R1006,C0006,excluded,sms,SMS already sent on 2026-11-27 (within 7 days)
+R1008,C0008,excluded,sms,SMS already sent on 2026-11-30 (within 7 days)
+R1016,C0016,excluded,sms,opted out of SMS
+R1021,C0021,excluded,sms,opted out of SMS
+R1038,C0038,excluded,sms,SMS already sent on 2026-11-27 (within 7 days)
+R1039,C0039,excluded,sms,SMS already sent on 2026-11-30 (within 7 days)
+R1041,C0041,excluded,sms,opted out of SMS
+R1046,C0046,excluded,sms,opted out of SMS
+R1050,C0050,excluded,sms,opted out of SMS
+R1051,C0051,excluded,sms,opted out of SMS
+R1057,C0057,excluded,sms,opted out of SMS
+R1060,C0060,excluded,sms,survey only sent on 2026-11-29 (less than 3 days ago)
+R1063,C0063,excluded,sms,SMS already sent on 2026-11-24 (within 7 days)
+R1067,C0067,excluded,sms,opted out of SMS
+R1074,C0074,excluded,sms,opted out of SMS
+R1077,C0077,excluded,sms,opted out of SMS
+R1081,C0081,excluded,sms,opted out of SMS
+R1082,C0082,excluded,sms,opted out of SMS
+R1096,C0096,excluded,sms,no valid Australian mobile ('(08) 5550 1234')
+R1106,C0106,excluded,sms,SMS already sent on 2026-11-24 (within 7 days)
+R1120,C0120,excluded,sms,no valid Australian mobile ('')
+R1124,C0124,excluded,sms,SMS already sent on 2026-11-29 (within 7 days)
+R1127,C0127,excluded,sms,survey only sent on 2026-11-30 (less than 3 days ago)
+R1138,C0138,excluded,sms,no valid Australian mobile ('04915')
+R1142,C0142,excluded,sms,opted out of SMS
+R1163,C0163,excluded,sms,opted out of SMS
+R1165,C0165,excluded,sms,opted out of SMS
+,C0002,flagged,mobile,"+61491576398 is shared by clients C0002, C0170; check before sending"
+,C0170,flagged,mobile,"+61491576398 is shared by clients C0002, C0170; check before sending"
+,C0009,flagged,mobile,"+61491570159 is shared by clients C0009, C0034, C0115, C0133; check before sending"
+,C0034,flagged,mobile,"+61491570159 is shared by clients C0009, C0034, C0115, C0133; check before sending"
+,C0115,flagged,mobile,"+61491570159 is shared by clients C0009, C0034, C0115, C0133; check before sending"
+,C0133,flagged,mobile,"+61491570159 is shared by clients C0009, C0034, C0115, C0133; check before sending"
+,C0022,flagged,mobile,"+61491570157 is shared by clients C0022, C0058, C0149; check before sending"
+,C0058,flagged,mobile,"+61491570157 is shared by clients C0022, C0058, C0149; check before sending"
+,C0149,flagged,mobile,"+61491570157 is shared by clients C0022, C0058, C0149; check before sending"
+,C0029,flagged,mobile,"+61491579760 is shared by clients C0029, C0159; check before sending"
+,C0159,flagged,mobile,"+61491579760 is shared by clients C0029, C0159; check before sending"
+,C0070,flagged,mobile,"+61491572665 is shared by clients C0070, C0167; check before sending"
+,C0167,flagged,mobile,"+61491572665 is shared by clients C0070, C0167; check before sending"
+,C0071,flagged,mobile,"+61491570158 is shared by clients C0071, C0086, C0092; check before sending"
+,C0086,flagged,mobile,"+61491570158 is shared by clients C0071, C0086, C0092; check before sending"
+,C0092,flagged,mobile,"+61491570158 is shared by clients C0071, C0086, C0092; check before sending"
+,C0085,flagged,mobile,"+61491579455 is shared by clients C0085, C0111, C0146; check before sending"
+,C0111,flagged,mobile,"+61491579455 is shared by clients C0085, C0111, C0146; check before sending"
+,C0146,flagged,mobile,"+61491579455 is shared by clients C0085, C0111, C0146; check before sending"
+,C0123,flagged,mobile,"+61491571491 is shared by clients C0123, C0153; check before sending"
+,C0153,flagged,mobile,"+61491571491 is shared by clients C0123, C0153; check before sending"
+,C0132,flagged,mobile,"+61491574632 is shared by clients C0132, C0150; check before sending"
+,C0150,flagged,mobile,"+61491574632 is shared by clients C0132, C0150; check before sending"
+,C0137,flagged,mobile,"+61491574118 is shared by clients C0137, C0141; check before sending"
+,C0141,flagged,mobile,"+61491574118 is shared by clients C0137, C0141; check before sending"
