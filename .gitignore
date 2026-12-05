@@ -1,0 +1,6 @@
+.DS_Store
+.venv/
+__pycache__/
+.env
+ai-agent/callbacks_mock.jsonl
+ai-agent/callbacks_failed.jsonl
