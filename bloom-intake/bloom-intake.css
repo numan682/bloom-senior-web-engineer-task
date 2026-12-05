@@ -1,3 +1,20 @@
-.bloom-form label { display:block; margin-top:12px; font-weight:600; }
-.bloom-form input[type=text], .bloom-form select { width:100%; padding:8px; }
-.bloom-success { background:#e6f4ea; padding:12px; margin-bottom:16px; }
+.bloom-form { font-size: 1.125rem; }
+.bloom-form .bloom-field { margin: 0 0 16px; }
+.bloom-form label { display: block; margin-bottom: 4px; font-weight: 600; }
+.bloom-form input[type=text],
+.bloom-form input[type=email],
+.bloom-form input[type=tel],
+.bloom-form select { box-sizing: border-box; width: 100%; min-height: 48px; padding: 8px 12px; font-size: inherit; border: 2px solid #555; border-radius: 4px; }
+.bloom-form input:focus,
+.bloom-form select:focus,
+.bloom-form button:focus { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+.bloom-form [aria-invalid=true] { border-color: #b00020; }
+.bloom-field--consent { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.bloom-field--consent input { width: 24px; height: 24px; margin: 2px 0 0; flex: none; }
+.bloom-field--consent label { flex: 1; font-weight: 400; margin: 0; }
+.bloom-field--consent .bloom-error { flex-basis: 100%; }
+.bloom-submit { min-height: 48px; padding: 12px 32px; font-size: 1.125rem; font-weight: 600; color: #fff; background: #1a5fb4; border: 0; border-radius: 4px; cursor: pointer; }
+.bloom-error { display: block; margin-top: 4px; color: #b00020; font-weight: 600; }
+.bloom-error-summary { background: #fdecea; color: #7a0012; padding: 12px; margin-bottom: 16px; }
+.bloom-success { background: #e6f4ea; padding: 12px; margin-bottom: 16px; }
+.bloom-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
