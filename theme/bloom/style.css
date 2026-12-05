@@ -1,0 +1,83 @@
+/*
+Theme Name: Bloom
+Description: Lightweight theme for Bloom Home Services. Mobile-first, no page builder, no jQuery.
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 8.1
+Text Domain: bloom
+*/
+
+:root {
+	--green: #1d4d3a;
+	--green-dark: #12352a;
+	--cream: #f7f4ec;
+	--text: #1a1a1a;
+	--muted: #444;
+	--focus: #f2b705;
+	--max: 68rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+	margin: 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 1.25rem; /* 20px: easier to read for older visitors */
+	line-height: 1.6;
+	color: var(--text);
+	background: #fff;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--green); text-underline-offset: 3px; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 10; background: #fff; padding: .5rem 1rem; }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+/* Header with click-to-call, always visible */
+.site-header { background: var(--green); color: #fff; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; flex-wrap: wrap; padding-top: .5rem; padding-bottom: .5rem; }
+.site-title { font-weight: 700; font-size: 1.25rem; color: #fff; text-decoration: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .75rem 1.5rem; border-radius: .5rem; font-weight: 700; font-size: 1.125rem; text-decoration: none; }
+.btn-call { background: #fff; color: var(--green); }
+.btn-primary { background: var(--green); color: #fff; }
+.btn-outline { border: 2px solid var(--green); color: var(--green); background: #fff; }
+.btn-primary:hover, .btn-primary:focus { background: var(--green-dark); }
+
+/* Hero */
+.hero { background: var(--cream); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 2rem; padding-bottom: 2rem; }
+.hero h1 { font-size: 2.25rem; line-height: 1.2; margin: 0; color: var(--green-dark); }
+.hero .lead { margin: 0; font-size: 1.3rem; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.hero img { width: 100%; aspect-ratio: 4 / 3; border-radius: .75rem; }
+
+section { padding: 2.5rem 0; }
+h2 { font-size: 1.75rem; line-height: 1.25; color: var(--green-dark); margin: 0 0 1rem; }
+
+.steps { padding-left: 1.5rem; }
+.steps li { margin-bottom: .5rem; }
+
+.form-section { background: var(--cream); }
+.form-section .bloom-intake { max-width: 40rem; }
+
+/* FAQ: every answer visible, nothing to click open */
+.faq h3 { font-size: 1.25rem; margin: 1.5rem 0 .25rem; }
+.faq p { margin: 0; }
+
+.site-footer { background: var(--green-dark); color: #fff; padding: 2rem 0; }
+.site-footer a { color: #fff; }
+.site-footer address { font-style: normal; }
+
+@media (min-width: 48rem) {
+	.hero .wrap { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+	.hero h1 { font-size: 3rem; }
+}
