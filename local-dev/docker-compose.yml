@@ -1,0 +1,58 @@
+# Local WordPress for testing the plugin and theme. Not for production.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on: [db, mail]
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DEBUG: 1
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'BLOOM_HUBSPOT_TOKEN', getenv( 'BLOOM_HUBSPOT_TOKEN' ) ?: '' );
+      BLOOM_HUBSPOT_TOKEN: ${BLOOM_HUBSPOT_TOKEN:-}
+    volumes:
+      - wp:/var/www/html
+      - ../bloom-intake:/var/www/html/wp-content/plugins/bloom-intake
+      - ../theme/bloom:/var/www/html/wp-content/themes/bloom
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins
+
+  cli:
+    image: wordpress:cli-php8.3
+    depends_on: [wordpress]
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp:/var/www/html
+      - ../bloom-intake:/var/www/html/wp-content/plugins/bloom-intake
+      - ../theme/bloom:/var/www/html/wp-content/themes/bloom
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins
+    entrypoint: ["wp"]
+    profiles: ["cli"]
+
+  # Catches every email WordPress sends. Inbox at http://localhost:8026
+  mail:
+    image: axllent/mailpit:latest
+    ports:
+      - "8026:8025"
+
+volumes:
+  db:
+  wp:
