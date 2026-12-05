@@ -54,15 +54,51 @@ remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
 
 /**
- * Meta description: the page excerpt, so editors can change it without code.
+ * Meta description text. Every page gets one:
+ * 1. the page excerpt, so editors can change it without code;
+ * 2. on the Get Started template, a description written for that page;
+ * 3. on other pages and posts, the start of the content;
+ * 4. elsewhere (blog, archives, a blank page), the site tagline, or a short business description.
  */
-function bloom_meta_description(): void {
-	if ( ! is_singular() ) {
-		return;
+function bloom_meta_description_text(): string {
+	$business = bloom_business();
+
+	if ( is_singular() ) {
+		$post = get_queried_object();
+
+		if ( has_excerpt( $post ) ) {
+			return get_the_excerpt( $post );
+		}
+		if ( is_page_template( 'page-get-started.php' ) ) {
+			return sprintf(
+				/* translators: %s: phone number */
+				__( 'Get started with Bloom Home Services: book a free 20-minute intro call or ask us to call you back. Services usually start within 1–2 weeks. Call %s.', 'bloom' ),
+				$business['phone']
+			);
+		}
+		$text = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ), 28, '…' );
+		if ( '' !== trim( $text ) ) {
+			return $text;
+		}
 	}
-	$description = has_excerpt() ? get_the_excerpt() : '';
+
+	$tagline = get_bloginfo( 'description' );
+	if ( '' !== $tagline && 'Just another WordPress site' !== $tagline ) {
+		return $tagline;
+	}
+
+	return sprintf(
+		/* translators: 1: business name, 2: phone number */
+		__( '%1$s: home care that helps older people live safely and independently at home. Call %2$s.', 'bloom' ),
+		$business['name'],
+		$business['phone']
+	);
+}
+
+function bloom_meta_description(): void {
+	$description = trim( wp_strip_all_tags( bloom_meta_description_text() ) );
 	if ( '' !== $description ) {
-		printf( '<meta name="description" content="%s">' . "\n", esc_attr( wp_strip_all_tags( $description ) ) );
+		printf( '<meta name="description" content="%s">' . "\n", esc_attr( $description ) );
 	}
 }
 add_action( 'wp_head', 'bloom_meta_description', 1 );

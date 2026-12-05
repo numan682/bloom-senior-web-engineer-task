@@ -3,7 +3,7 @@
 A classic theme written from scratch: no page builder, no jQuery, no block CSS on the front end.
 
 - `page-get-started.php`: the Get Started template (hero, intro, steps, `[bloom_intake]` form, FAQ, JSON-LD)
-- `functions.php`: setup, inline CSS, meta description from the excerpt, custom title from the `seo_title` custom field
+- `functions.php`: setup, inline CSS, meta description on every page (excerpt first, then fallbacks), custom title from the `seo_title` custom field
 - `header.php` / `footer.php`: click-to-call header; footer with name, address and phone
 - `assets/`: hero image at 480/800/1200px in AVIF and WebP (3–10 KB each)
 
@@ -11,7 +11,7 @@ A classic theme written from scratch: no page builder, no jQuery, no block CSS o
 
 1. Activate the **Bloom** theme and the **Bloom Intake Form** plugin.
 2. Create a page "Get started with Bloom Home Services". Template: **Get Started**.
-3. Put the meta description in the page **Excerpt**, and add a custom field `seo_title`.
+3. Optional: put a custom meta description in the page **Excerpt**, and a custom `<title>` in a custom field `seo_title`. Without an excerpt, the Get Started template uses its own description, other pages use the start of their content, and the blog uses the site tagline.
 
 ## Assumptions
 
