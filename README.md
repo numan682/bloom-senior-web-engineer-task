@@ -59,7 +59,7 @@ Folder: [`theme/`](theme/)
 | Hero (one H1, optimised image), intro, form, 4–5 FAQs, footer | [`page-get-started.php`](theme/bloom/page-get-started.php) |
 | Title, meta description, headings, JSON-LD | [`functions.php`](theme/bloom/functions.php), [`page-get-started.php`](theme/bloom/page-get-started.php) |
 | SEO-AEO.md (200 words max) | [SEO-AEO.md](theme/SEO-AEO.md) |
-| Mobile screenshot and PageSpeed score | [theme/README.md](theme/README.md#mobile-screenshot) (screenshot done, score _to add_) |
+| Mobile screenshot and PageSpeed score | [Mobile screenshot](theme/screenshots/mobile.png), [PageSpeed mobile: 100 / 100 / 100 / 100](theme/screenshots/pagespeed-mobile.png) |
 
 Assumptions (address, hero image, phone link): [theme/README.md](theme/README.md).
 

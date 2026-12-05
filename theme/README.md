@@ -17,7 +17,9 @@ Live page at https://dev.jhnuman.com/ on a 390px-wide phone screen (iPhone 14 si
 
 ## PageSpeed Insights (mobile)
 
-_Score: add the screenshot from https://pagespeed.web.dev/ (Mobile tab) as `screenshots/pagespeed-mobile.png`._
+Mobile: **100** Performance, **100** Accessibility, **100** Best Practices, **100** SEO (report from 6 Dec 2026, https://dev.jhnuman.com/).
+
+<img src="screenshots/pagespeed-mobile.png" alt="PageSpeed Insights mobile report for dev.jhnuman.com: 100 for Performance, Accessibility, Best Practices and SEO" width="600">
 
 ## Set up the page
 
