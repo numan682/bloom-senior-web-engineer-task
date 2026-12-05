@@ -4,14 +4,19 @@ Shortcode: `[bloom_intake]`, placed on the "Get Started" page. See `CHANGELOG.md
 
 ## Setup
 
-Add to `wp-config.php`:
+Go to **Enquiries → Settings** in WordPress admin:
+
+- **HubSpot private app token** (`pat-...`), with scopes `crm.objects.contacts.read` and `crm.objects.contacts.write`. Press **Test connection** to check it.
+- **Send new enquiries to**: the team's email. Blank means the site admin email.
+
+Or set them in `wp-config.php`, which overrides the settings page (safer for the token, because it stays out of the database and database backups):
 
 ```php
-define( 'BLOOM_HUBSPOT_TOKEN', 'pat-...' );               // HubSpot private app token, scope crm.objects.contacts.write
-define( 'BLOOM_NOTIFY_EMAIL', 'intake@bloomhomeservices.example' ); // optional
+define( 'BLOOM_HUBSPOT_TOKEN', 'pat-...' );
+define( 'BLOOM_NOTIFY_EMAIL', 'intake@yourdomain.com.au' );
 ```
 
-The token can also come from the `BLOOM_HUBSPOT_TOKEN` environment variable. If it isn't set, enquiries are still saved and emailed, and they sync once it is.
+The token can also come from a `BLOOM_HUBSPOT_TOKEN` environment variable. If no token is set, enquiries are still saved and emailed, and they sync once it is.
 
 **WP-Cron:** HubSpot sync runs in WP-Cron. On a low-traffic site, set a real cron job to call `wp-cron.php` (and `DISABLE_WP_CRON`) so syncs aren't delayed.
 
@@ -25,7 +30,8 @@ The token can also come from the `BLOOM_HUBSPOT_TOKEN` environment variable. If 
 - **Postcode is optional**, but must be 4 digits if entered.
 - **Phone:** Australian mobiles and landlines only, stored as `+61…`. 1300/1800 numbers aren't accepted for a client's own number.
 - **Stored select values stay as English labels**, which match what 1.0 saved, so old and new rows look the same.
-- **Uninstall keeps the data** unless `BLOOM_INTAKE_DELETE_DATA` is defined.
+- **Uninstall keeps the data** unless `BLOOM_INTAKE_DELETE_DATA` is defined. The settings (token, email) are always removed on uninstall.
+- **Token on the settings page:** never printed back into the page (only the last 4 characters), and a blank field keeps the saved token. Only administrators can see the page, even if the enquiry list is opened to editors.
 - **Existing rows** are marked `legacy` on upgrade so they aren't sent to HubSpot again.
 
 ## Client complaints and fixes

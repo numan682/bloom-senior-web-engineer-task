@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Bloom Intake Form
  * Description:       New client intake form for Bloom Home Services. Saves enquiries, emails the team and syncs them to HubSpot.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Bloom Home Services
@@ -11,14 +11,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BLOOM_INTAKE_VERSION', '1.1.0' );
+define( 'BLOOM_INTAKE_VERSION', '1.2.0' );
 define( 'BLOOM_INTAKE_DB_VERSION', '2' );
 define( 'BLOOM_INTAKE_MAX_ATTEMPTS', 5 );
 
-// Both can be set in wp-config.php. The HubSpot token can also come from an environment variable.
-if ( ! defined( 'BLOOM_NOTIFY_EMAIL' ) ) {
-	define( 'BLOOM_NOTIFY_EMAIL', 'intake@bloomhomeservices.example' );
-}
+// The HubSpot token and notify email are set under Enquiries → Settings.
+// BLOOM_HUBSPOT_TOKEN and BLOOM_NOTIFY_EMAIL in wp-config.php (or a BLOOM_HUBSPOT_TOKEN
+// environment variable) override the settings page.
 if ( ! defined( 'BLOOM_PHONE' ) ) {
 	define( 'BLOOM_PHONE', '1800 160 401' );
 }
@@ -37,11 +36,43 @@ function bloom_intake_capability(): string {
 	return apply_filters( 'bloom_intake_capability', 'manage_options' );
 }
 
-function bloom_intake_hubspot_token(): string {
-	if ( defined( 'BLOOM_HUBSPOT_TOKEN' ) ) {
-		return (string) BLOOM_HUBSPOT_TOKEN;
+/**
+ * Where the HubSpot token comes from: 'constant' (wp-config.php), 'env', 'option' (settings page) or '' (not set).
+ */
+function bloom_intake_hubspot_token_source(): string {
+	if ( defined( 'BLOOM_HUBSPOT_TOKEN' ) && '' !== (string) BLOOM_HUBSPOT_TOKEN ) {
+		return 'constant';
 	}
-	return (string) getenv( 'BLOOM_HUBSPOT_TOKEN' );
+	if ( '' !== (string) getenv( 'BLOOM_HUBSPOT_TOKEN' ) ) {
+		return 'env';
+	}
+	if ( '' !== (string) get_option( 'bloom_intake_hubspot_token', '' ) ) {
+		return 'option';
+	}
+	return '';
+}
+
+function bloom_intake_hubspot_token(): string {
+	switch ( bloom_intake_hubspot_token_source() ) {
+		case 'constant':
+			return (string) BLOOM_HUBSPOT_TOKEN;
+		case 'env':
+			return (string) getenv( 'BLOOM_HUBSPOT_TOKEN' );
+		case 'option':
+			return (string) get_option( 'bloom_intake_hubspot_token', '' );
+	}
+	return '';
+}
+
+/**
+ * Who receives new enquiry emails: wp-config.php, then the settings page, then the site admin email.
+ */
+function bloom_intake_notify_email(): string {
+	if ( defined( 'BLOOM_NOTIFY_EMAIL' ) && is_email( BLOOM_NOTIFY_EMAIL ) ) {
+		return (string) BLOOM_NOTIFY_EMAIL;
+	}
+	$email = (string) get_option( 'bloom_intake_notify_email', '' );
+	return is_email( $email ) ? $email : (string) get_option( 'admin_email' );
 }
 
 /**
@@ -487,7 +518,7 @@ function bloom_intake_notify_team( array $data, int $id ): bool {
 	);
 
 	return wp_mail(
-		BLOOM_NOTIFY_EMAIL,
+		bloom_intake_notify_email(),
 		'New enquiry: ' . $data['name'],
 		implode( "\n", $lines ),
 		array( 'Reply-To: ' . $data['email'] )
@@ -659,7 +690,12 @@ function bloom_intake_admin_page(): void {
 		<h1><?php esc_html_e( 'Enquiries', 'bloom-intake' ); ?></h1>
 
 		<?php if ( '' === bloom_intake_hubspot_token() ) : ?>
-			<div class="notice notice-warning"><p><?php esc_html_e( 'HubSpot is not connected: add BLOOM_HUBSPOT_TOKEN to wp-config.php. Enquiries are still saved and emailed, and will sync once it is set.', 'bloom-intake' ); ?></p></div>
+			<div class="notice notice-warning"><p>
+				<?php esc_html_e( 'HubSpot is not connected. Enquiries are still saved and emailed, and will sync once it is.', 'bloom-intake' ); ?>
+				<?php if ( current_user_can( 'manage_options' ) ) : ?>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=bloom-intake-settings' ) ); ?>"><?php esc_html_e( 'Add the HubSpot token in Settings', 'bloom-intake' ); ?></a>
+				<?php endif; ?>
+			</p></div>
 		<?php endif; ?>
 		<?php if ( $failed ) : ?>
 			<div class="notice notice-error"><p>
@@ -781,3 +817,189 @@ function bloom_intake_export(): void {
 	exit;
 }
 add_action( 'admin_post_bloom_intake_export', 'bloom_intake_export' );
+
+
+/* -------------------------------------------------------------------------
+ * Settings page: HubSpot token and notify email (Enquiries → Settings)
+ * ---------------------------------------------------------------------- */
+
+function bloom_intake_settings_menu(): void {
+	// Secrets: always administrators only, even if the enquiry list is opened up to editors.
+	add_submenu_page(
+		'bloom-enquiries',
+		__( 'Bloom Intake settings', 'bloom-intake' ),
+		__( 'Settings', 'bloom-intake' ),
+		'manage_options',
+		'bloom-intake-settings',
+		'bloom_intake_settings_page'
+	);
+}
+add_action( 'admin_menu', 'bloom_intake_settings_menu' );
+
+function bloom_intake_register_settings(): void {
+	register_setting(
+		'bloom_intake_settings',
+		'bloom_intake_hubspot_token',
+		array(
+			'type'              => 'string',
+			'sanitize_callback' => 'bloom_intake_sanitize_token',
+			'default'           => '',
+		)
+	);
+	register_setting(
+		'bloom_intake_settings',
+		'bloom_intake_notify_email',
+		array(
+			'type'              => 'string',
+			'sanitize_callback' => 'bloom_intake_sanitize_notify_email',
+			'default'           => '',
+		)
+	);
+}
+add_action( 'admin_init', 'bloom_intake_register_settings' );
+
+/**
+ * The saved token is never printed back into the page, so the field is always empty.
+ * Empty means "keep the saved token"; the Remove box clears it.
+ */
+function bloom_intake_sanitize_token( $value ): string {
+	// options.php has already checked the nonce and the manage_options capability.
+	if ( ! empty( $_POST['bloom_intake_remove_token'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		return '';
+	}
+	$value = preg_replace( '/\s+/', '', sanitize_text_field( (string) $value ) );
+	return '' === $value ? (string) get_option( 'bloom_intake_hubspot_token', '' ) : $value;
+}
+
+function bloom_intake_sanitize_notify_email( $value ): string {
+	$value = sanitize_email( (string) $value );
+	if ( '' !== $value && ! is_email( $value ) ) {
+		add_settings_error( 'bloom_intake_notify_email', 'invalid', __( 'That notify email address is not valid, so it was not saved.', 'bloom-intake' ) );
+		return (string) get_option( 'bloom_intake_notify_email', '' );
+	}
+	return $value;
+}
+
+/** Shows only the last 4 characters, so an admin can tell which token is in use. */
+function bloom_intake_mask_token( string $token ): string {
+	return '…' . substr( $token, -4 );
+}
+
+function bloom_intake_settings_page(): void {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You are not allowed to change these settings.', 'bloom-intake' ), 403 );
+	}
+
+	$source   = bloom_intake_hubspot_token_source();
+	$locked   = in_array( $source, array( 'constant', 'env' ), true );
+	$saved    = (string) get_option( 'bloom_intake_hubspot_token', '' );
+	$test_url = wp_nonce_url( admin_url( 'admin-post.php?action=bloom_intake_test_hubspot' ), 'bloom_intake_test_hubspot' );
+	?>
+	<div class="wrap">
+		<h1><?php esc_html_e( 'Bloom Intake settings', 'bloom-intake' ); ?></h1>
+		<?php settings_errors(); ?>
+		<?php bloom_intake_test_result_notice(); ?>
+
+		<form method="post" action="options.php">
+			<?php settings_fields( 'bloom_intake_settings' ); ?>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><label for="bloom_intake_hubspot_token"><?php esc_html_e( 'HubSpot private app token', 'bloom-intake' ); ?></label></th>
+					<td>
+						<?php if ( $locked ) : ?>
+							<p>
+								<?php
+								echo esc_html(
+									sprintf(
+										/* translators: 1: where the token is set, 2: last 4 characters of the token */
+										__( 'Set in %1$s (%2$s). Remove it there to manage it here.', 'bloom-intake' ),
+										'constant' === $source ? 'wp-config.php' : __( 'a server environment variable', 'bloom-intake' ),
+										bloom_intake_mask_token( bloom_intake_hubspot_token() )
+									)
+								);
+								?>
+							</p>
+						<?php else : ?>
+							<input type="password" class="regular-text" id="bloom_intake_hubspot_token" name="bloom_intake_hubspot_token" value="" autocomplete="off" spellcheck="false"
+								placeholder="<?php echo esc_attr( $saved ? sprintf( /* translators: %s: last 4 characters */ __( 'Saved (%s). Leave blank to keep it.', 'bloom-intake' ), bloom_intake_mask_token( $saved ) ) : 'pat-...' ); ?>">
+							<?php if ( $saved ) : ?>
+								<p><label><input type="checkbox" name="bloom_intake_remove_token" value="1"> <?php esc_html_e( 'Remove the saved token', 'bloom-intake' ); ?></label></p>
+							<?php endif; ?>
+							<p class="description">
+								<?php esc_html_e( 'HubSpot → Settings → Integrations → Private Apps. Scopes: crm.objects.contacts.read and crm.objects.contacts.write. For extra safety, put it in wp-config.php instead: define( \'BLOOM_HUBSPOT_TOKEN\', \'pat-...\' );', 'bloom-intake' ); ?>
+							</p>
+						<?php endif; ?>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="bloom_intake_notify_email"><?php esc_html_e( 'Send new enquiries to', 'bloom-intake' ); ?></label></th>
+					<td>
+						<?php if ( defined( 'BLOOM_NOTIFY_EMAIL' ) && is_email( BLOOM_NOTIFY_EMAIL ) ) : ?>
+							<p><?php echo esc_html( sprintf( /* translators: %s: email address */ __( '%s (set in wp-config.php)', 'bloom-intake' ), BLOOM_NOTIFY_EMAIL ) ); ?></p>
+						<?php else : ?>
+							<input type="email" class="regular-text" id="bloom_intake_notify_email" name="bloom_intake_notify_email"
+								value="<?php echo esc_attr( (string) get_option( 'bloom_intake_notify_email', '' ) ); ?>"
+								placeholder="<?php echo esc_attr( (string) get_option( 'admin_email' ) ); ?>">
+							<p class="description"><?php esc_html_e( 'Leave blank to use the site admin email.', 'bloom-intake' ); ?></p>
+						<?php endif; ?>
+					</td>
+				</tr>
+			</table>
+			<?php submit_button(); ?>
+		</form>
+
+		<h2><?php esc_html_e( 'Check the HubSpot connection', 'bloom-intake' ); ?></h2>
+		<p><?php esc_html_e( 'Save the token first, then test it. This reads one contact; it does not change anything in HubSpot.', 'bloom-intake' ); ?></p>
+		<p><a class="button" href="<?php echo esc_url( $test_url ); ?>"><?php esc_html_e( 'Test connection', 'bloom-intake' ); ?></a></p>
+	</div>
+	<?php
+}
+
+/**
+ * Test connection: one read-only request to HubSpot, then back to the settings page with the result.
+ */
+function bloom_intake_test_hubspot(): void {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You are not allowed to do this.', 'bloom-intake' ), 403 );
+	}
+	check_admin_referer( 'bloom_intake_test_hubspot' );
+
+	$token = bloom_intake_hubspot_token();
+	if ( '' === $token ) {
+		$result = 'missing';
+	} else {
+		$response = wp_remote_get(
+			'https://api.hubapi.com/crm/v3/objects/contacts?limit=1',
+			array(
+				'timeout' => 10,
+				'headers' => array( 'Authorization' => 'Bearer ' . $token ),
+			)
+		);
+		$result = is_wp_error( $response ) ? 'unreachable' : (string) wp_remote_retrieve_response_code( $response );
+	}
+
+	wp_safe_redirect( add_query_arg( 'bloom_test', $result, admin_url( 'admin.php?page=bloom-intake-settings' ) ), 303 );
+	exit;
+}
+add_action( 'admin_post_bloom_intake_test_hubspot', 'bloom_intake_test_hubspot' );
+
+function bloom_intake_test_result_notice(): void {
+	if ( ! isset( $_GET['bloom_test'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks which message to show.
+		return;
+	}
+	$result = sanitize_key( wp_unslash( $_GET['bloom_test'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+	$messages = array(
+		'200'         => array( 'success', __( 'Connected to HubSpot. New enquiries will sync. (This test checks read access; make sure crm.objects.contacts.write is ticked too.)', 'bloom-intake' ) ),
+		'401'         => array( 'error', __( 'HubSpot rejected the token (401). It is wrong, expired or has been rotated. Copy it again from the private app.', 'bloom-intake' ) ),
+		'403'         => array( 'error', __( 'The token works but is missing a scope (403). Tick crm.objects.contacts.read and crm.objects.contacts.write on the private app.', 'bloom-intake' ) ),
+		'429'         => array( 'warning', __( 'HubSpot rate limit reached (429). Try again in a minute.', 'bloom-intake' ) ),
+		'missing'     => array( 'warning', __( 'No token is set yet.', 'bloom-intake' ) ),
+		'unreachable' => array( 'error', __( 'Could not reach HubSpot. The server may be blocking outgoing connections; ask your host.', 'bloom-intake' ) ),
+	);
+
+	/* translators: %s: HTTP status code */
+	[ $type, $message ] = $messages[ $result ] ?? array( 'error', sprintf( __( 'HubSpot returned HTTP %s.', 'bloom-intake' ), $result ) );
+
+	printf( '<div class="notice notice-%1$s"><p>%2$s</p></div>', esc_attr( $type ), esc_html( $message ) );
+}

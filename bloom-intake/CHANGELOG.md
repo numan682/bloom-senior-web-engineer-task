@@ -1,5 +1,14 @@
 # Changelog — Bloom Intake Form
 
+## 1.2.0
+
+### Added
+
+- **Settings page (Enquiries → Settings) for the HubSpot token and notify email.** Before, both could only be changed by editing `wp-config.php`, which a site owner on shared hosting may not be able to do safely. The token field never shows the saved token (only its last 4 characters) and is for administrators only. Values in `wp-config.php` or the environment still win over the page.
+- **Test connection button.** Makes one read-only request to HubSpot and says in plain words what is wrong: wrong token (401), missing scope (403), rate limit (429), or the server can't reach HubSpot.
+- **Notify email now defaults to the site admin email** instead of a placeholder address, so enquiry emails can't silently go nowhere on a new install.
+- Uninstall removes the two new settings.
+
 ## 1.1.0
 
 Ordered by severity, most serious first. Each line: what was wrong, why it mattered, what changed.
